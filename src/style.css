@@ -1,3 +1,11 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  /* Custom Color Palette */
+  --color-periwinkle: #c9ddff;
+  --color-plum: #ecb0e1;
+  --color-blush: #de6c83;
+  --color-thistle: #c1aac0;
+  --color-mint: #2cf6b3;
+}
+

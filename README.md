@@ -138,9 +138,16 @@ const newIssue = await apiClient.createIssue({
 
 // Update issue (bonus feature)
 const updated = await apiClient.updateIssue(1, { status: "closed" });
+
+// Delete issue (bonus feature)
+const deleted = await apiClient.deleteIssue(1);
 ```
 
-The API client includes a simulated network delay (~800ms) so you should implement loading states.
+The API client includes:
+
+- Simulated network delay (~800ms) - implement loading states!
+- **State persistence** - Changes persist during your session (create/update/delete work like a real API)
+- Error handling simulation (currently disabled)
 
 ## 📝 What to Submit
 
@@ -200,7 +207,7 @@ You must use the **provided color palette** for your design:
 - **Thistle** - `#C1AAC0`
 - **Tropical Mint** - `#2CF6B3`
 
-These colors are pre-configured in `tailwind.config.js` and can be used like:
+These colors are pre-configured in `src/style.css` using Tailwind CSS v4's `@theme` directive and can be used like:
 
 ```html
 <div class="bg-periwinkle text-blush border-mint">
