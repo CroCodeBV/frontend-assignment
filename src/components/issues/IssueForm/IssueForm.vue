@@ -2,7 +2,7 @@
 import { toRef } from 'vue';
 import type { Issue, CreateIssueData, UpdateIssueData } from '@/types';
 import { Button } from '@/components/ui/Button';
-import Select from '@/components/ui/Select.vue';
+import { Select } from '@/components/ui/Select';
 import { PRIORITY_OPTIONS } from '@/constants';
 import { useIssueForm } from '@/composables/useIssueForm';
 import BaseModal from '@/components/ui/BaseModal.vue';

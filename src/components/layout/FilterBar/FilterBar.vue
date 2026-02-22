@@ -5,7 +5,7 @@ import { PRIORITY_FILTER_OPTIONS } from '@/constants';
 import StatusTabs from './StatusTabs.vue';
 import SortControl from './SortControl.vue';
 import ResultsSummary from './ResultsSummary.vue';
-import Select from '@/components/ui/Select.vue';
+import { Select } from '@/components/ui/Select';
 
 const statusFilter = defineModel<IssueStatus | 'all'>('statusFilter', {
   required: true,

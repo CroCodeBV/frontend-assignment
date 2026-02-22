@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SortField, SortOrder } from '@/composables/useIssues';
 import { BarsArrowUpIcon, BarsArrowDownIcon } from '@heroicons/vue/24/outline';
-import Select from '@/components/ui/Select.vue';
+import { Select } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
 import { SORT_FIELD_OPTIONS } from '@/constants';
 
