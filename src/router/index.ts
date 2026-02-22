@@ -8,6 +8,11 @@ const router = createRouter({
       name: 'issues',
       component: () => import('@/pages/IssuesListPage.vue'),
     },
+    {
+      path: '/issues/:id',
+      name: 'issue-detail',
+      component: () => import('@/pages/IssueDetailPage.vue'),
+    },
   ],
 });
 
