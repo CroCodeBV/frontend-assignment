@@ -9,3 +9,45 @@
   --color-mint: #2cf6b3;
 }
 
+/* Font Sizes */
+@layer base {
+  h1 {
+    @apply text-xl font-bold;
+  }
+  h2 {
+    @apply text-xl font-bold;
+  }
+  h3 {
+    @apply text-lg font-bold;
+  }
+  h4 {
+    @apply text-base font-semibold;
+  }
+  h5 {
+    @apply text-sm font-semibold;
+  }
+  h6 {
+    @apply text-xs font-semibold;
+  }
+  p {
+    @apply text-base;
+  }
+  small {
+    @apply text-sm;
+  }
+  span {
+    @apply text-xs;
+  }
+  button {
+    @apply text-sm font-bold;
+  }
+  input {
+    @apply text-sm;
+  }
+  label {
+    @apply text-sm;
+  }
+  select {
+    @apply text-sm;
+  }
+}

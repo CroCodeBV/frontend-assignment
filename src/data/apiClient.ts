@@ -1,5 +1,5 @@
-import type { Issue, CreateIssueData, UpdateIssueData } from "../types";
-import { issues as seedIssues } from "./issues";
+import type { Issue, CreateIssueData, UpdateIssueData } from '@/types';
+import { issues as seedIssues } from './issues';
 
 /**
  * Mock API Client
@@ -34,7 +34,7 @@ const delay = (ms: number): Promise<void> =>
  */
 const maybeThrowError = (): void => {
   if (ERROR_RATE > 0 && Math.random() < ERROR_RATE) {
-    throw new Error("Failed to fetch data. Please try again.");
+    throw new Error('Failed to fetch data. Please try again.');
   }
 };
 
@@ -81,7 +81,7 @@ export const apiClient = {
     const newIssue: Issue = {
       id: Math.max(...issues.map((i) => i.id), 0) + 1,
       createdAt: new Date().toISOString(),
-      status: "open",
+      status: 'open',
       assignee: null,
       tags: [],
       ...issueData,
