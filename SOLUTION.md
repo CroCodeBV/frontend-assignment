@@ -24,6 +24,7 @@ Approximately 4 hours
 - **TanStack Query (Vue Query)** — Use it for fetching and mutating issues (cache, loading/error, refetch, optimistic updates) instead of ad-hoc `fetchIssues` / `createIssue` in the composable.
 - **Write more tests** — Add unit tests for composables (`useIssues`, `useIssueForm`), pages, and more UI components (SearchInput, TagList, ErrorBanner); add coverage reporting.
 - **Add Storybook** — Document and develop UI components (Button, Select, SearchInput, badges, modal) in isolation with variants and states.
+- **Styles** - Work more on Styles.
 
 ## How to Test
 
