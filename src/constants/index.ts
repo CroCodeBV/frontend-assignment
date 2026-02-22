@@ -38,3 +38,10 @@ export const PRIORITY_BORDER_LEFT: Record<IssuePriority, string> = {
   medium: 'border-l-thistle',
   low: 'border-l-mint',
 };
+
+export const PRIORITY_BORDER_TOP: Record<IssuePriority, string> = {
+  critical: 'border-t-blush',
+  high: 'border-t-plum',
+  medium: 'border-t-thistle',
+  low: 'border-t-mint',
+};
