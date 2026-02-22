@@ -6,7 +6,7 @@ import Select from '@/components/ui/Select.vue';
 import { PRIORITY_OPTIONS } from '@/constants';
 import { useIssueForm } from '@/composables/useIssueForm';
 import BaseModal from '@/components/ui/BaseModal.vue';
-import FormField from './FormField.vue';
+import FormField from '@/components/issues/IssueForm/FormField.vue';
 import XMarkIcon from '@heroicons/vue/24/outline/XMarkIcon';
 
 const props = defineProps<{

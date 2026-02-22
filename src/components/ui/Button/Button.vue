@@ -20,7 +20,7 @@ const props = withDefaults(
     color: 'mint',
     ariaLabel: 'Button',
     variant: 'solid',
-    label: 'Button',
+    label: undefined,
     icon: undefined,
     class: '',
   },

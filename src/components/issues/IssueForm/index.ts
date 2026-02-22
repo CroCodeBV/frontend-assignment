@@ -1,1 +1,1 @@
-export { default as IssueForm } from '@/components/Issues/IssueForm/IssueForm.vue';
+export { default as IssueForm } from './IssueForm.vue';
