@@ -13,6 +13,11 @@ const router = createRouter({
       name: 'issue-detail',
       component: () => import('@/pages/IssueDetailPage.vue'),
     },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('@/pages/NotFoundPage.vue'),
+    },
   ],
 });
 
