@@ -1,40 +1,64 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import type { Issue } from "./types";
-import { apiClient } from "./data/apiClient";
+import { ref, provide, onMounted } from 'vue';
+import type { Issue, CreateIssueData, UpdateIssueData } from '@/types';
+import { useIssues } from '@/composables/useIssues';
+import AppHeader from '@/components/layout/AppHeader.vue';
+import { IssueForm } from '@/components/issues/IssueForm';
+import { useRoute } from 'vue-router';
 
-// Example: Fetch issues from API client
-const issues = ref<Issue[]>([]);
-const loading = ref(false);
+const route = useRoute();
 
-const loadIssues = async () => {
-  loading.value = true;
-  try {
-    issues.value = await apiClient.getIssues();
-    console.log("Loaded issues:", issues.value);
-  } catch (error) {
-    console.error("Failed to load issues:", error);
-  } finally {
-    loading.value = false;
-  }
+const { fetchIssues, createIssue, updateIssue } = useIssues();
+
+const showForm = ref(false);
+const editingIssue = ref<Issue | null>(null);
+
+const handleOpenCreateForm = () => {
+  editingIssue.value = null;
+  showForm.value = true;
 };
 
-onMounted(() => {
-  loadIssues();
-});
+const handleOpenEditForm = (issue: Issue) => {
+  editingIssue.value = issue;
+  showForm.value = true;
+};
+
+const handleCloseForm = () => {
+  showForm.value = false;
+  editingIssue.value = null;
+};
+
+const handleFormSubmit = async (data: CreateIssueData | UpdateIssueData) => {
+  if (editingIssue.value) {
+    await updateIssue(editingIssue.value.id, data as UpdateIssueData);
+  } else {
+    await createIssue(data as CreateIssueData);
+  }
+  handleCloseForm();
+};
+
+provide('openEditForm', handleOpenEditForm);
+
+onMounted(fetchIssues);
 </script>
 
 <template>
-  <div>
-    <h1>Issue Tracker</h1>
+  <div class="min-h-screen">
+    <AppHeader
+      title="Issue Tracker"
+      :show-create="route.name === 'issues'"
+      @create="handleOpenCreateForm"
+    />
 
-    <p v-if="loading">Loading...</p>
-    <p v-else>Loaded {{ issues.length }} issues (check console)</p>
+    <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+      <RouterView />
+    </main>
 
-    <!-- Your implementation here -->
+    <IssueForm
+      v-if="showForm"
+      :issue="editingIssue"
+      @submit="handleFormSubmit"
+      @close="handleCloseForm"
+    />
   </div>
 </template>
-
-<style scoped>
-/* Add any additional styles if needed */
-</style>
