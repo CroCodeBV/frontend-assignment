@@ -31,3 +31,10 @@ export const STATUS_TABS: { value: IssueStatus | 'all'; label: string }[] = [
   { value: 'all', label: 'All' },
   ...STATUS_OPTIONS,
 ];
+
+export const PRIORITY_BORDER_LEFT: Record<IssuePriority, string> = {
+  critical: 'border-l-blush',
+  high: 'border-l-plum',
+  medium: 'border-l-thistle',
+  low: 'border-l-mint',
+};
